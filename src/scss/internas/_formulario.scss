@@ -1,0 +1,101 @@
+// FORMULARIO
+
+.formulario{
+    p{
+        font-size: 1.6rem;
+        color: $negro
+    }
+    legend{
+        font-size: 2rem;
+        color: $negro;
+    }
+    .campo-especifico__label{
+        font-weight: $negrita;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: .5rem;
+    }
+    // Todos menos los de tipo submit
+    input:not([type="submit"]), select, textarea{
+        padding: 1rem;
+        display: block;
+        background-color: $blanco;
+        border: 1px solid darken($color: $gris, $amount: 30);
+        border-radius: 1rem;
+        margin-bottom: 1rem;
+        width: 100%;
+        &:focus{
+            outline: 0px;
+        }
+
+        // Estas clases vienen de JS para validacion en tiempo real
+        &.rojo{
+            outline: 5px solid red; /*color del borde del box*/
+            border: 0;
+        }
+        &.verde{
+            outline: 5px solid green; /*color del borde del box*/
+            border: 0;
+        }
+    }
+
+    .forma-radiobuttons{
+        max-width: 30rem;
+        display: flex;
+        align-items: center;
+    }
+    input[type="radio"]{
+        margin: 0;
+    }
+    textarea{
+        height: 12rem;
+        @include tablet{
+            height: 15rem;
+        }
+    }
+    .significado-contacto{
+        font-style: italic;
+        font-size: 1.5rem;
+        margin-bottom: 0;
+    }
+    .asterisco{
+        color: red;
+    }
+    .boton{
+        display: flex;
+        justify-content: center;
+        .boton-formulario{
+            width: 100%;
+            @include tablet{
+                width: auto;
+            }
+        }
+    }
+    // Se usa en admin
+    .preview{
+        height: 4.7rem;
+    }
+
+    // Esta clase viene de JS, para los divs abajo de cada input que son para validacion en tiempo real
+    .individual{
+        color: $negro;
+        font-style: italic;
+        text-align: center;
+        font-size: 1.5rem;
+        line-height: 2rem;
+        margin: 1.5rem 0!important;
+    }
+    .error{
+        color: red;
+        text-align: center;
+        font-size: 2rem;
+        @include tablet{
+            font-size: 2.5rem;
+        }
+    }
+    .valido{
+        color: green;
+        text-align: center;
+        font-size: 2.5rem;
+    }
+}

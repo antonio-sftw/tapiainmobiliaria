@@ -1,0 +1,115 @@
+// BLOG - TESTIMONIOS
+
+.blog-testim{
+    h2{
+        @include pc{
+            margin-top: 0;
+        }
+    }
+    @include pc{ // pc
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+    }
+}
+
+.blog__entrada{
+    margin-bottom: 3rem;
+    @include tablet{ // y tambien pc
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 2rem;
+        &:last-of-type{
+            margin-bottom: 0;
+        }
+    }
+    .blog__texto{
+        a{
+            color: $negro;
+        }
+        h4{            
+            border-bottom: 5px solid $verde;
+            text-align: left;
+            margin: 1rem;
+        }
+        p{
+            margin: 1rem;
+        }
+        span{
+            color: $amarillo;
+        }
+        @include tablet{ // y tambien pc
+            h4{
+                font-size: 2.2rem;
+                margin: 0;
+            }
+            p{
+                font-size: 1.8rem;
+                margin: 0;
+            }
+        }
+    }
+}
+.entradaind{
+    .fecha{
+        text-align: center;
+        span{
+            color: $amarillo;
+        }
+    }
+    p{
+        text-align: justify;
+    }
+}
+.entradaind-imagen{
+    @include tablet{
+        max-width: 80%;
+        margin: 0 auto;
+    }
+}
+
+.testimonios{
+    &.contenido-centrado{ // cuando esten al mismo nivel (pagina nosotros)
+        margin: 0 auto; // centrar
+        div:nth-of-type(even){ // colorear uno si y uno no de amarillo
+            background-color: $amarillo;
+        }
+    }
+    .testimonio{
+        background-color: $verde;
+        color: $blanco;
+        border-radius: 1rem;
+        font-size: 1.8rem;
+        padding: 2rem;
+        &.nosotrs{ // cuando este al mismo nivel que nosotrs (pagina nosotros)
+            margin-bottom: 2rem;
+            blockquote{
+                margin: 1rem 2rem 3rem 2rem;
+                @include tablet{
+                    margin: 1rem 2rem 1rem 2rem;
+                }
+            }
+        }
+        blockquote{
+            padding-left: 5rem;
+            margin: 1rem 2rem 4rem 2rem;
+            // agregar comilla
+            position: relative;
+            &::before{
+                content: '';
+                background-image: url(../imagenes/comilla.svg);
+                background-repeat: no-repeat;
+                width: 6rem;
+                height: 8rem;
+                display: block;
+                position: absolute;
+                left: -2rem;
+            }
+        }
+        p{
+            color: $blanco;
+            text-align: end;
+            font-weight: $negrita;
+        }
+    }
+}

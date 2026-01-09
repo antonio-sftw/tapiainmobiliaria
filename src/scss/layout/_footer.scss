@@ -1,0 +1,49 @@
+// FOOTER
+
+.footer{
+    background-color: $grisOscuro;
+    margin-bottom: 0;
+    padding: 2rem 0;
+    .contenido-footer{
+        @include tablet{ // y pc tambien
+            display: flex;
+            justify-content: center;
+        }
+    }
+    .contenido-footer-legal{
+        margin: 1rem;
+        // ESTO NO ES MOBILE FIRST
+        @include celular{ //celular
+            display: flex;
+            justify-content: space-evenly;
+        }
+    }
+    .legal{
+        color: $blanco;
+        margin-bottom: 1rem;
+        @include tablet{ // y pc tambien
+            display: flex;
+            justify-content: center;
+        }
+        &:hover{
+            color: $verde;
+            font-weight: $negrita;
+        }
+        &:focus{
+            outline: 0px;
+        }
+    }
+    .copyright{
+        margin-bottom: 0;
+        text-align: center;
+        color: $blanco;
+        font-size: 1.6rem;
+    }
+}
+
+.politica{
+    text-align: justify;
+}
+.aviso{
+    text-align: justify;
+}

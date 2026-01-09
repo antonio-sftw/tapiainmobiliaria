@@ -1,0 +1,51 @@
+// NOSOTROS
+
+.nosotros{
+    @include pc{
+        @include grid(2, 2.5rem);
+    }
+    .nosotros__imagen{
+        @include tablet{
+            max-width: 80%;
+            margin: 0 auto;
+        }
+        @include pc{
+            max-width: 100%;
+        }
+    }
+    .nosotros__texto{
+        text-align: justify;
+        .resaltar{
+            font-weight: $negrita;    
+            text-align: center;   
+            @include pc{
+                margin-top: 0;
+            } 
+        }
+        p{
+            margin-bottom: 0;
+        }
+    }
+}
+.logonosotros{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4rem;
+    img{
+        max-width: 70%;
+        @include tablet{
+            max-width: 30%;
+        }
+    }
+}
+.iconosnosotros{
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 4rem;
+    .icono-individualnosotros{
+        &:hover{
+            cursor: pointer;
+        }
+    }
+}

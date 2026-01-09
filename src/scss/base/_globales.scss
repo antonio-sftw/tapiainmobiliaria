@@ -1,0 +1,63 @@
+// GLOBALES
+
+html{
+    font-size: 62.5%;
+    box-sizing: border-box;
+}
+*, *:before, *:after{
+    box-sizing: inherit;
+}  
+body{
+    font-size: 16px; /*1 rem = 10 px*/
+    font-family: $fuentePrincipal;
+    line-height: 1.8; /*interlineado*/
+}
+p { /*todos los parrafos*/
+    color: $negro;
+    font-size: 2rem;
+}
+a { /*todos los enlaces*/
+    text-decoration: none;
+    &:focus{
+        outline: 0px;
+    }
+}
+img, picture { /*todas las imagenes, webp y svg*/
+    width: 100%;
+    display: block;
+}
+h1, h2, h3, h4, h5 {
+    font-family: $fuentePrincipal;
+    margin: 2.5rem 0; /*arriba y abajo*/
+    font-weight: $delgada;
+    text-align: center;
+}
+h1 {
+    font-size: 3.8rem;
+}
+h2 {
+    font-size: 3.4rem;
+}
+h3 {
+    font-size: 2.8rem;
+}
+h4 {
+    font-size: 2.6rem;
+}
+h5 {
+    font-size: 2.2rem;
+}
+.no-margin{ /*clase creada para quitarle el margen predeterminado que tienen los headers y parrafos en HTML*/
+    margin: 0;
+}
+.no-padding{ /*clase creada para quitarle el padding predeterminado que tienen algunos elementos en HTML*/
+    padding: 0;
+}
+.centrar{ /*clase creada para centrar cualquier elemento de texto*/
+    text-align: center;
+}
+.contenedor {
+    width: 92%;
+    max-width: 95rem;
+    margin: 0 auto;
+}

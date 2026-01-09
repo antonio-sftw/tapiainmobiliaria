@@ -1,0 +1,36 @@
+// Utilidades
+
+.seccion { // clase creada para darle espacio de separacion a cada seccion
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+.contenido-centrado { // clase creada para darle menor width a ciertos elementos
+    max-width: 80rem;
+}
+.contenido-centrado-login {
+    max-width: 40rem;
+}
+
+// Clases de la pagina de error
+.notfound{
+    font-size: 15rem;
+    margin: -5rem 0 auto 0;
+}
+.notfound__error{
+    font-size: 7rem;
+    color: $amarillo;
+    margin: -10rem 0 auto 0;
+}
+.notfound__aviso{
+    font-size: 7rem;
+    color: $verde;
+    margin: -4rem 0 auto 0;
+}
+.notfound__enlace{
+    font-weight: $normal;
+    color: $amarillo;
+    &:hover{
+        color:$verde;
+        font-weight: $negrita;
+    }
+}

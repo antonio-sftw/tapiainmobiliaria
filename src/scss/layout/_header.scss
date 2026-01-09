@@ -1,0 +1,51 @@
+// HEADER
+
+.no-webp .inicio{ //si no, carga la normal
+    background-image: url(../imagenes/header.jpg);
+}
+.webp .inicio{ //clase que analiza el navegador a ver si soporta webp
+    background-image: url(../imagenes/header.webp);
+}
+
+.header{
+    background-color: $grisOscuro;
+    // celular
+    padding: .8rem 0 1.5rem 0; //arriba, derecha, abajo, izq
+    @include tablet{ // y pc tambien
+        padding-bottom: .8rem;
+    }
+    // Cuando sea el index para que la imagen tambien tome el header
+    &.inicio{ // porque header e inicio estan en el mismo nivel
+        background-size: cover;
+        background-repeat: no-repeat;
+        @include tablet{ // y pc tambien
+            background-position: bottom center;
+            min-height: 40rem;
+        }
+    }
+    .logo{
+        color: $blanco;
+        .logo__nombre{
+            font-weight: $delgada;
+            .logo__nombre--negrita{
+                font-weight: $negrita;
+            }
+        }
+        &:hover{
+            .logo__nombre{
+                font-weight: $normal;
+                color: $amarillo;
+                .logo__nombre--negrita{
+                    font-weight: $gruesa;
+                    color: $verde;
+                }
+            }
+        }
+    }
+    .contenido-header{
+        color: $blanco;
+        @include tablet{ // y pc tambien
+            margin-top: 9rem;
+        }
+    }
+}

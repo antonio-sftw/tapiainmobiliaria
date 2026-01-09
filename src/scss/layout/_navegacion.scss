@@ -1,0 +1,93 @@
+// NAVEGACION
+
+.barra{
+    display: flex;
+    align-items: center; // para el menu desplegable de celulares
+    flex-direction: column; //celular
+    @include tablet{ // y pc tambien
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .menu-celulares{
+        img{
+            width: 4rem;
+        }
+        @include tablet{ // y pc tambien
+            display: none;
+        }
+    }
+    .navegacion-ini{ // ESPECIFICO PARA EL NAV SUPERIOR DE LA PAGINA INDEX
+        display: none; // para el menu desplegable de celulares
+
+        // Esta clase viene de JS
+        &.mostrar{ //Hay otra forma que no me gusto, video 281
+            display: flex;
+            flex-direction: column;
+        }
+    
+        @include tablet{ // y pc tambien
+            display: flex;
+            margin-top: .5rem;
+        }
+
+        .dark-mode-boton{
+            height: 3rem;
+            margin: .8rem 0;
+            filter: invert(100%); // cambiar el color del svg
+            @include tablet{
+                margin-top: 0;
+                margin-bottom: 0;
+                margin-right: 2rem;
+            }
+            &:hover{
+                cursor: pointer;
+                filter: invert(60%);
+            }
+        }
+        .navegacion__enlace{
+            color: $blanco;
+            font-size: 2rem;
+            display: block; //celular
+            text-align: center; //celular
+            @include tablet{ // y pc tambien
+                margin-right: 2rem; //espacio entre los enlaces
+                &:last-of-type{
+                    margin-right: 0;
+                }
+            }
+            &:hover{
+                color: $amarillo;
+                font-weight: $negrita;
+            }
+            &:focus{
+                outline: 0px;
+            }
+        }
+    }
+}
+
+.navegacion{ // especifica de la navegacion del footer
+    @include tablet{ // y pc tambien
+        display: flex;
+    }
+    .navegacion__enlace{
+        color: $blanco;
+        font-size: 2rem;
+        display: block; //celular
+        text-align: center; //celular
+        @include tablet{ // y pc tambien
+            margin-right: 3rem; //espacio entre los enlaces
+            &:last-of-type{
+                margin-right: 0;
+            }
+        }
+        &:hover{
+            color: $amarillo;
+            font-weight: $negrita;
+        }
+        &:focus{
+            outline: 0px;
+        }
+    }
+}

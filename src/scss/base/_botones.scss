@@ -1,0 +1,29 @@
+// BOTONES
+// Se llenan con mixins
+.boton--amarillo{
+    @include boton($amarillo, block);
+}
+.boton--amarillo-inline{
+    @include boton($amarillo, inline-block);
+}
+.boton--verde-inline{
+    @include boton($verde, inline-block);
+    
+    &.verde--admin{ // porque boton--verde-inline y verde--admin estan en el mismo nivel
+        margin: 0;
+        @include tablet{
+            margin-top: 2rem;
+        }
+    }
+}
+.boton--rojo{
+    @include boton(red, block);
+    width: 100%;
+    line-height: 1.8;
+}
+.boton--rojo-inline{
+    @include boton(red, inline-block);
+}
+.boton--rojofuerte-inline{
+    @include boton(rgb(214, 26, 26), inline-block);
+}

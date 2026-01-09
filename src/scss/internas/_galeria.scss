@@ -1,0 +1,77 @@
+// GALERIA
+
+.galeria{
+    p{
+        text-align: center;
+        font-size: 1.5rem;
+        font-style: italic;
+    }
+    .galeria__imagenes{
+        padding: 0;
+        list-style: none;
+        
+        @include grid(2, .5rem);
+
+        @include tablet{ //aplica como ipad pro y computadora
+            @include grid(4, 1rem); 
+        }
+        @include mitad{ //aplica como tablet ipad mini
+            @include grid(3, 1rem);
+        }
+        img{ // Para que se vea el cursor sobre cada imagen
+            &:hover{
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+.velo{ // clase que controla el DIV velo creado por JS para las imagenes grandes
+    
+    //Estas dos alch no se como funcionan pero si no estan no sirve
+    position: fixed;
+    top: 0;
+
+    width: 100%; //cubren el resto del espacio
+    height: 100%;
+    background-color: rgba(0, 0, 0, .5); //transparencia
+    
+    // Para centrar la imagen
+    display: grid;
+    place-items: center;
+
+    img{ //para modificar el tamaño de la imagen
+        max-width: 90%;
+
+        @include tablet{
+            max-width: 55%;
+        }
+        @include mitad{
+            max-width: 80%;
+        }
+    }
+    .cerrar-imagen{ // clase que controla la X de cerrar, boton siguiente y anterior
+        display: none;
+        @include pc{ // unicamente se despliega en pc
+            margin: 0 2rem;
+            width: 5rem; //ancho
+            height: 5rem; //altura
+            background-color: $blanco;
+            color: $negro;
+            font-family: $fuenteSecundaria;
+            border-radius: 50%;
+            font-weight: $negrita;
+            font-size: 2.5rem;
+            //Para centrar
+            display: grid;
+            place-items: center;
+            &:hover{
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+.no-scroll{ // clase que impide que se de scroll al tener una imagen grande abierta
+    overflow: hidden;
+}

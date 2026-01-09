@@ -1,0 +1,80 @@
+// DARK MODE
+
+// esta clase viene de JS
+.dark-mode{
+    background-color: lighten($color: $negro, $amount: 10);
+    p, a, h2, h3, h4, h5, li, td{
+        color: $blanco;
+    }
+    .anuncio{
+        background-color: $grisOscuro;
+        border: 1px solid darken($color: $gris, $amount: 45);
+        .anuncio__precio{
+            color: $verde;
+        }
+        .anuncio__iconos{
+            img{
+                // Invertir el color
+                filter: invert(90%);
+            }
+        }
+    }
+    .resumen-propiedad{
+        .anuncio__precio{
+            color: $verde;
+        }
+        .anuncio__iconos{
+            img{
+                filter: invert(90%);
+            }
+        }
+    }
+    .formulario{
+        legend, p, label{
+            color: $blanco;
+        }
+        // Todos los input menos el de tipo submit (boton)
+        input:not([type="submit"]), select, textarea{
+            background-color: $grisOscuro;
+            color: $blanco;
+        }
+        // JS
+        .individual{
+            color: $blanco;
+        }
+        .valido{
+            color: $verde;
+        }
+        .error{
+            color: red;
+        }
+    }
+    .notfound__error{
+        color: $amarillo;
+    }
+    .notfound__aviso{
+        color: $verde;
+    }
+    .notfound__enlace{
+        font-weight: $delgada;
+        color: $amarillo;
+        &:hover{
+            color:$verde;
+            font-weight: $normal;
+        }
+    }
+
+    .widget-buscar__label{
+        color: $blanco;
+    }
+    .widget-buscar__input{
+        background-color: $grisOscuro;
+        color: $blanco;
+    }
+
+    .restablecer{
+        .restablecer__enlace{
+            font-weight: $normal;
+        }
+    }
+}

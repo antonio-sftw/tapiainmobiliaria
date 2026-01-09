@@ -1,0 +1,41 @@
+// IMAGEN CONTACTO
+
+.no-webp .imagen-contacto{ //si no, carga la normal
+    background-image: url(../imagenes/encuentra.jpg);
+}
+.webp .imagen-contacto{ //clase que analiza el navegador a ver si soporta webp
+    background-image: url(../imagenes/encuentra.webp);
+}
+.imagen-contacto{
+    @include tablet{ // y pc tambien
+        height: 35rem;
+    }
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    padding: 2rem;
+    text-align: center;
+    h2{
+        color: $blanco;
+        margin-top: 0;
+        @include tablet{
+            margin-top: 4rem;
+        }
+    }
+    h5{
+        color: $blanco;
+        font-weight: $normal;
+    }
+    a{
+        margin-bottom: 1rem;
+        @include tablet{
+            margin-bottom: 0;
+        }
+    }
+}
+.banner1{
+    margin-bottom: 0;
+}
+.banner2{
+    margin-top: 0;
+}

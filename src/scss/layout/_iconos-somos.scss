@@ -1,0 +1,21 @@
+// QUIENES SOMOS
+
+.iconos-somos{
+    h3{
+        margin: 1rem 0;
+    }
+    .icono__imagen{
+        height: 8rem;
+    }
+    .icono__texto{
+        text-align: center;
+        margin-top: 0
+    }
+    @include tablet{ // y pc tambien
+        @include grid(3, 3rem);
+
+        .icono__texto{
+            margin-bottom: 0;
+        }
+    }
+}

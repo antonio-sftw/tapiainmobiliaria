@@ -1,0 +1,141 @@
+// ANUNCIOS CASAS Y DEP EN VENTA
+
+.contenido-anuncios{
+    @include tablet{ // y pc tambien
+        @include grid(3, 2rem);
+    }
+}
+.boton-ver-todas{
+    display: flex;
+    justify-content: flex-end; // lo manda a la derecha
+}
+.anuncio{
+    background-color: lighten($color: $gris, $amount: 5);
+    border: 1px solid darken($color: $gris, $amount: 10);
+    margin-bottom: 2rem;
+    &:last-of-type{
+        margin-bottom: 0;
+    }
+    @include tablet{ //y tambien pc
+        margin-bottom: 0;
+    }
+
+    .anuncio__contenido{
+        padding: 1.5rem;
+
+        .anuncio__descr{
+            text-align: justify;
+            font-size: 1.8rem;
+        }
+    }
+    
+}
+.anuncio__precio{
+    color: $verde;
+    font-weight: $negrita;
+    font-size: 2.5rem;
+    text-align: center;
+    // Cuando este al mismo nivel que anuncioind en su pagina en solitario
+    &.anuncioind{
+        font-size: 3rem;
+        margin: 2rem 0;
+        @include tablet{
+            font-size: 3rem;
+            margin: 2rem 0;
+        }
+        @include pc{
+            font-size: 3.5rem;
+            margin: 2.5rem 0;
+        }
+    }
+}
+.anuncio__iconos{
+    display: flex;
+    padding: 0;
+    list-style: none;
+    li{
+        flex: 1; // factor de crecimiento
+        display: flex; //todos  formados en una linea
+        p{
+            font-weight: $negrita;
+            margin: 0;
+        }
+        img{
+            flex: 0 0 5rem; // tamaño fijo a los iconos
+            height: 4.5rem;
+            width: 5rem;
+            margin-left: 1.2rem;
+            margin-right: 1.2rem;
+            @include tablet{ //tablet
+                flex: 0 0 3.5rem;
+                height: 3rem;
+                width: 3.5rem;
+                margin-left: 1rem;
+                margin-right: .5rem;
+            }
+            @include pc{ //pc
+                flex: 0 0 4.5rem;
+                height: 4rem;
+                width: 4.5rem;
+                margin-left: 1.2rem;
+                margin-right: 1.2rem;
+            }
+        }
+    }
+    // Cuando este al mismo nivel que anuncioind en su pagina en solitario
+    &.anuncioind{
+        li{
+            flex: 1; // factor de crecimiento
+            display: flex; //todos  formados en una linea
+            p{
+                font-weight: $gruesa;
+                margin: 0;
+                font-size: 2.5rem;
+                @include tablet{
+                    font-size: 2.5rem;
+                }
+            }
+            img{
+                flex: 0 0 5rem; // tamaño fijo a los iconos
+                height: 4.5rem;
+                width: 5rem;
+                margin-left: 1.2rem;
+                margin-right: 1.2rem;
+                @include tablet{ //tablet
+                    flex: 0 0 5rem;
+                    height: 4.5rem;
+                    width: 5rem;
+                    margin-left: 7rem;
+                    margin-right: 1.5rem;
+                }
+                @include pc{ //pc
+                    flex: 0 0 5.5rem;
+                    height: 5rem;
+                    width: 5.5rem;
+                    margin-left: 7rem;
+                    margin-right: 2rem;
+                }
+            }
+        }
+    }
+}
+
+// Clases de los anuncios individuales
+.resumen-propiedad{
+    .descripcion{
+        text-align: justify;
+    }
+}
+.resumen-propiedad-imagen{
+    @include tablet{
+        max-width: 80%;
+        margin: 0 auto;
+    }
+}
+.boton{
+    display: flex;
+    justify-content: center;
+    .boton-meinteresa{
+        margin-bottom: 2rem;
+    }
+}

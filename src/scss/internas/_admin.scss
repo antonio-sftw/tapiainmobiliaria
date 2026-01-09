@@ -1,0 +1,210 @@
+// INDEX DE ADMINISTRADOR
+
+.significado{
+    font-style: italic;
+    font-size: 1.3rem;
+    &.significado--vendedores{
+        display: none;
+        @include tablet{
+            margin-bottom: 0;
+            display: block;
+        }
+    }
+}
+// Se usa en el script de mostrar alerta de operacion
+.operacion{
+    display: none;
+}
+.admin{
+    .boton-admin{
+        display: block;
+    }
+    @include tablet{
+        display: flex;
+        justify-content: space-evenly;
+        .boton-admin{
+            margin-top: 0;
+        } 
+    }
+}
+.listado{
+    display: flex;
+    justify-content: center;
+}
+.boton-volver{
+    line-height: 1.15;
+    &.listado-completo{
+        margin-top: 0;
+        margin-bottom: 2rem;
+    }
+}
+.alerta{
+    padding: .5rem;
+    text-align: center;
+    color: $blanco;
+    font-weight: $negrita;
+    text-transform: uppercase;
+    margin: 1rem 0;
+    &.error{ // porque alerta y error estan en el mismo nivel
+        background-color: red;
+    }
+    &.exito{ // porque alerta y exito estan en el mismo nivel
+        background-color: green;
+    }
+    &.actualizado{ // porque alerta y exito estan en el mismo nivel
+        background-color: $amarillo;
+    }
+    &.eliminado{ // porque alerta y eliminado estan en el mismo nivel
+        background-color: red;
+    }
+    
+}
+
+.tabla{
+    width: 100%;
+    border-spacing: 0;
+    thead{
+        background-color: $grisOscuro;
+        th{
+            color: $blanco;
+            padding: 1rem 2rem;
+        }
+    }
+    tbody{
+        text-align: center;
+        td{
+            border-bottom: 2px solid $verde;
+            .imagen-tabla{
+                max-width: 14rem;
+                margin: 0 auto;
+            }  
+            .botones-tabla{
+                margin-top: 1rem;
+                &:last-of-type{
+                    margin-bottom: 1rem;
+                }
+                &.usuarios{
+                    margin-right: 2rem;
+                }
+            }
+            .sin-acciones{
+                line-height: 1.8;
+                padding: 1rem 3rem;
+                margin: 1rem 0;
+            }
+        }
+    }
+    // ESTO NO ES MOBILE FIRST
+    @include celular{
+        thead{
+            display: none;
+        }
+        tr td:first-child {
+            font-weight: $gruesa;
+            font-size: 1.3em;
+        }
+        tbody td {
+            display: block;
+            text-align: center;
+            border-bottom: none;
+            &:last-of-type{
+                border-bottom: 2px solid $verde;
+                margin-bottom: 2rem;
+            }
+        }
+        tbody td:before {
+            content: attr(data-th);
+            display: block;
+            text-align: center;
+        }
+        .imagen-tabla{
+            max-width: 20rem!important;
+        }
+        .botones-tabla{
+            max-width: 20rem;
+            margin: 0 auto;
+            &:first-of-type{
+                margin-top: 1rem;
+            }
+        } 
+        .letra-cel{
+            font-size: 1.8rem;
+        }
+    }
+}
+
+.imagen-preview{
+    max-width: 20rem;
+    margin: 0 auto;
+    margin-bottom: 1rem;
+    @include tablet{
+        margin-bottom: 0;
+    }
+}
+.imagen-preview-galeria{
+    max-width: 10rem;
+    margin: 0 auto;
+}
+.galeria-admin{
+    @include grid(4, 1rem);
+}
+.significado-galeria{
+    font-style: italic;
+    font-size: 1.4rem!important;
+}
+
+.botones-historial{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    @include tablet{
+        flex-direction: row;
+        justify-content: space-evenly;
+    }
+    .boton-historial{
+        margin-top: 0;
+        margin-bottom: 2rem;
+    }
+    .hidden{
+        display: none;
+    }
+}
+
+.widget-buscar__label{
+    margin-right: 1rem;
+}
+.widget-buscar__input{
+    display: inline;
+    padding: .7rem;
+    background-color: $blanco;
+    border: 1px solid darken($color: $gris, $amount: 30);
+    border-radius: 1rem;
+    &:focus{
+        outline: 0px;
+    }
+}
+.boton-buscar{
+    display: flex;
+    justify-content: center;
+}
+
+.restablecer{
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0 1rem 0;
+    .restablecer__enlace{
+        color: $verde;
+        font-weight: $negrita;
+        &:hover{
+            color: $amarillo;
+            font-weight: $negrita;
+        }
+    }
+}
+.significado-restablecer{
+    font-style: italic;
+    font-size: 1.4rem!important;
+}
+.alerta-restablecer{
+    font-size: 1.6rem;
+}
